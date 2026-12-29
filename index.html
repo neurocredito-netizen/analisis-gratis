@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Análisis inicial gratis | NeuroCrédito</title>
+<meta name="description" content="Cuéntanos tu meta y agenda una llamada inicial gratis con NeuroCrédito. En español y sin obligación de contratar.">
+<meta name="theme-color" content="#03070c">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https:; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="Solicita tu análisis inicial gratis">
+<meta property="og:description" content="Cuéntanos tu meta y agenda una llamada inicial con NeuroCrédito.">
+<meta property="og:locale" content="es_US">
+<link rel="icon" href="img/icono.png">
+<link rel="stylesheet" href="estilos.css">
+<script src="config.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main id="pagina">
+  <section class="hero">
+    <div class="ancho">
+      <div class="marca"><img src="img/logo.webp" width="48" height="48" alt="">NeuroCrédito</div>
+      <h1>Solicita tu análisis inicial gratis</h1>
+      <p class="beneficio">Cuéntanos tu meta y, en una llamada, te explicamos en palabras sencillas qué revisar en tu crédito y qué opciones tienes.</p>
+      <a class="boton" id="ir-formulario" href="#solicitud">Quiero mi análisis gratis</a>
+      <p class="nota">La llamada no cuesta nada y no te obliga a contratar.</p>
+    </div>
+  </section>
+
+  <section class="zona" id="solicitud">
+    <div class="ancho">
+      <h2>Tus datos de contacto</h2>
+      <p class="nota">No escribas tu Seguro Social, tu fecha de nacimiento ni datos de tus cuentas. Aquí no los necesitamos.</p>
+      <p class="aviso" id="aviso-prueba" hidden>Página en preparación: este formulario todavía no guarda los datos que escribas.</p>
+
+      <form id="formulario" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" autocomplete="name" maxlength="80" aria-describedby="e-nombre">
+          <span class="error" id="e-nombre"></span>
+        </div>
+        <div class="campo">
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" aria-describedby="e-telefono">
+          <span class="error" id="e-telefono"></span>
+        </div>
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" name="correo" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="120" aria-describedby="e-correo">
+          <span class="error" id="e-correo"></span>
+        </div>
+        <div class="dos">
+          <div class="campo">
+            <label for="ciudad">Ciudad</label>
+            <input id="ciudad" name="ciudad" autocomplete="address-level2" maxlength="80" aria-describedby="e-ciudad">
+            <span class="error" id="e-ciudad"></span>
+          </div>
+          <div class="campo">
+            <label for="estado">Estado</label>
+            <select id="estado" name="estado" autocomplete="address-level1" aria-describedby="e-estado"><option value="">Elige</option></select>
+            <span class="error" id="e-estado"></span>
+          </div>
+        </div>
+        <fieldset id="objetivo" aria-describedby="e-objetivo">
+          <legend>¿Cuál es tu objetivo principal?</legend>
+          <div class="opciones">
+            <label><input type="radio" name="objetivo" value="Comprar casa">Comprar casa</label>
+            <label><input type="radio" name="objetivo" value="Comprar auto">Comprar auto</label>
+            <label><input type="radio" name="objetivo" value="Tarjetas de crédito">Tarjetas</label>
+            <label><input type="radio" name="objetivo" value="Otro">Otro</label>
+          </div>
+          <span class="error" id="e-objetivo"></span>
+        </fieldset>
+        <div class="campo">
+          <label for="horario">Mejor horario para hablar</label>
+          <select id="horario" name="horario" aria-describedby="e-horario">
+            <option value="">Elige un horario</option>
+            <option>Mañana (9 a. m. a 12 p. m.)</option>
+            <option>Tarde (12 p. m. a 5 p. m.)</option>
+            <option>Noche (5 p. m. a 8 p. m.)</option>
+            <option>Cualquier horario</option>
+          </select>
+          <span class="error" id="e-horario"></span>
+        </div>
+        <div class="trampa" aria-hidden="true"><label for="sitio_web">No llenar</label><input id="sitio_web" name="sitio_web" tabindex="-1" autocomplete="off"></div>
+
+        <div class="permiso">
+          <input type="checkbox" id="consentimiento" name="consentimiento" aria-describedby="sin-permiso">
+          <label for="consentimiento" id="texto-consentimiento">Autorizo a LMHY Advisors LLC (NeuroCrédito) a contactarme por llamada, correo electrónico y mensajes de texto, incluso con sistemas automáticos, al teléfono y correo que escribí, sobre mi solicitud y sus servicios. Autorizar no es requisito para comprar ningún servicio. La cantidad de mensajes varía y mi compañía telefónica puede cobrar mensajes y datos. Puedo cancelar cuando quiera; para los mensajes de texto, respondo STOP.</label>
+          <p id="sin-permiso">Esta casilla es opcional. Si no la marcas, no te contactaremos y podrás agendar tú la llamada en el siguiente paso.</p>
+        </div>
+
+        <p class="fallo" id="fallo" role="alert" hidden></p>
+        <button class="boton" id="enviar" type="submit">Enviar mi solicitud</button>
+        <p class="nota">Lee nuestra <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a> y los <a href="terminos.html" target="_blank" rel="noopener">Términos</a>.</p>
+      </form>
+      <noscript><p class="aviso">Para enviar el formulario, activa JavaScript en tu navegador.</p></noscript>
+    </div>
+  </section>
+
+  <section class="bloque ancho">
+    <h2>Qué pasa después</h2>
+    <ol class="pasos">
+      <li><i>1</i><div><b>Envías tu solicitud</b><span>Solo tus datos de contacto y tu meta.</span></div></li>
+      <li><i>2</i><div><b>Agendas la llamada</b><span>Eliges el día y la hora que te convengan.</span></div></li>
+      <li><i>3</i><div><b>Hablamos de tu meta</b><span>Te explicamos qué conviene revisar y tú decides si quieres seguir.</span></div></li>
+    </ol>
+  </section>
+
+  <section class="bloque ancho">
+    <h2>Hablemos claro</h2>
+    <div class="claro">
+      <p>Cada caso es distinto. No prometemos resultados, un puntaje ni una fecha, y nadie puede quitar de tu reporte información negativa que sea correcta y esté vigente.</p>
+      <p>También puedes reclamar por tu cuenta, sin pagar, los errores que encuentres en tu reporte de crédito.</p>
+    </div>
+  </section>
+</main>
+
+<main id="gracias" class="ancho" hidden>
+  <div class="marca"><img src="img/logo.webp" width="48" height="48" alt="">NeuroCrédito</div>
+  <h1 id="g-titulo" tabindex="-1">Gracias</h1>
+  <p class="aviso" id="g-prueba" hidden>Página en preparación: tu solicitud no se guardó.</p>
+  <p class="beneficio" id="g-texto"></p>
+  <a class="boton" id="g-agenda" target="_blank" rel="noopener" hidden>Agendar mi llamada</a>
+  <p class="nota" id="g-nota">Para la llamada solo necesitas tener clara tu meta. No envíes tu Seguro Social ni documentos por mensaje.</p>
+</main>
+
+<footer class="ancho">
+  <p>NeuroCrédito es un servicio de LMHY Advisors LLC. No somos un banco ni un bufete de abogados.</p>
+  <div><a href="privacidad.html">Política de Privacidad</a><a href="terminos.html">Términos</a></div>
+</footer>
+</body>
+</html>
