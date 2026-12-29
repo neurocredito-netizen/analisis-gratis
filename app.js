@@ -2,7 +2,7 @@
 {
   const C = window.CONFIG || {};
   const $ = (id) => document.getElementById(id);
-  const VERSION_CONSENTIMIENTO = "2026-12-29";
+  const VERSION_CONSENTIMIENTO = "2026-12-29-v2";
   const UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id", "fbclid"];
   const form = $("formulario");
 
@@ -103,7 +103,7 @@
         resumen: [
           "AUTORIZA CONTACTO: " + (p.consentimiento_contacto ? "SÍ" : "NO"),
           "OBJETIVO: " + p.objetivo,
-          "HORARIO: " + p.horario + (p.zona_horaria ? " (" + p.zona_horaria + ")" : ""),
+          "HORARIO: " + p.horario + " - hora del Este (ET)" + (p.zona_horaria ? " | Zona de su dispositivo: " + p.zona_horaria : ""),
           "FECHA DE REGISTRO: " + new Date(p.fecha).toLocaleString("es-US", { timeZone: "America/New_York", dateStyle: "long", timeStyle: "short" }) + " (hora del Este)",
           ...UTM.map((k) => k + ": " + (p[k] || "-")),
           "Página anterior: " + (p.referido || "-"),
@@ -149,8 +149,9 @@
     $("g-titulo").textContent = "Gracias, " + p.nombre.split(/\s+/)[0];
     $("g-prueba").hidden = destinoListo;
     let t = destinoListo ? "Recibimos tu solicitud. " : "";
-    if (agenda) t += "Elige ahora el día y la hora de tu llamada.";
+    if (agenda) t += "Elige ahora el día y la hora de tu videollamada de 30 minutos con Carlos Hernández, por Google Meet.";
     if (destinoListo && p.consentimiento_contacto) t += agenda ? " Si prefieres esperar, te contactaremos nosotros." : "Te contactaremos en el horario que elegiste.";
+    if (agenda && !p.consentimiento_contacto) t += " Agendar no nos autoriza a enviarte publicidad.";
     $("g-texto").textContent = t;
     if (agenda) { $("g-agenda").href = agenda; $("g-agenda").hidden = false; }
     $("pagina").hidden = true;
