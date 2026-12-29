@@ -99,12 +99,11 @@
     if (C.DESTINO === "hubspot") {
       const datos = {
         ...p,
-        estado_inicial: C.HUBSPOT_ESTADO_INICIAL || "NEW",
         canal: canalHubspot(p),
         resumen: [
+          "AUTORIZA CONTACTO: " + (p.consentimiento_contacto ? "SÍ" : "NO"),
           "OBJETIVO: " + p.objetivo,
           "HORARIO: " + p.horario + (p.zona_horaria ? " (" + p.zona_horaria + ")" : ""),
-          "AUTORIZA CONTACTO: " + (p.consentimiento_contacto ? "SÍ" : "NO"),
           "FECHA DE REGISTRO: " + new Date(p.fecha).toLocaleString("es-US", { timeZone: "America/New_York", dateStyle: "long", timeStyle: "short" }) + " (hora del Este)",
           ...UTM.map((k) => k + ": " + (p[k] || "-")),
           "Página anterior: " + (p.referido || "-"),

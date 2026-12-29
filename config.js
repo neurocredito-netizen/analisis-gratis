@@ -29,13 +29,12 @@ window.CONFIG = {
     correo: "email",
     ciudad: "city",
     estado: "state",
-    estado_inicial: "hs_lead_status",
     canal: "lead_source_channel",
-    resumen: "message" // objetivo, horario, consentimiento, fecha y campaña
+    resumen: "message" // consentimiento, objetivo, horario, fecha y campaña
   },
-  //    Estado con el que entra cada prospecto (valor interno de HubSpot)
-  HUBSPOT_ESTADO_INICIAL: "NEW",
+  //    El estado (Lead Status) NO se envía a propósito: HubSpot pone "Nuevo prospecto"
+  //    solo al crear el contacto, y así no se reinicia a quien ya es cliente.
 
   // 3) CONTACTO que se muestra en Privacidad y Términos (correo o teléfono)
-  CONTACTO: ""
+  CONTACTO: "neurocredito@gmail.com"
 };
