@@ -84,17 +84,32 @@
     return p;
   }
 
+  // Traduce la campaña a las opciones del campo "Canal de origen del prospecto"
+  function canalHubspot(p) {
+    const s = p.utm_source.toLowerCase();
+    const pagado = /ads|paid|cpc|cpm|ppc|anuncio|pagad/.test(p.utm_medium.toLowerCase()) ? "_ads" : "_organic";
+    if (/manychat/.test(s)) return "manychat";
+    if (/whatsapp|^wa$/.test(s)) return "whatsapp";
+    if (/instagram|^ig$/.test(s)) return "instagram" + pagado;
+    if (/facebook|^fb$/.test(s)) return "facebook" + pagado;
+    return s ? "other" : "website";
+  }
+
   function peticion(p) {
     if (C.DESTINO === "hubspot") {
       const datos = {
         ...p,
+        estado_inicial: C.HUBSPOT_ESTADO_INICIAL || "NEW",
+        canal: canalHubspot(p),
         resumen: [
-          "Objetivo: " + p.objetivo,
-          "Horario: " + p.horario + " (" + p.zona_horaria + ")",
-          "Autoriza contacto: " + (p.consentimiento_contacto ? "SÍ" : "NO") + " | versión " + p.consentimiento_version + " | " + p.fecha,
-          "Texto mostrado: " + p.consentimiento_texto,
-          "Campaña: " + (UTM.filter((k) => p[k]).map((k) => k + "=" + p[k]).join(", ") || "sin datos"),
-          "Solicitud: " + p.id_solicitud
+          "OBJETIVO: " + p.objetivo,
+          "HORARIO: " + p.horario + (p.zona_horaria ? " (" + p.zona_horaria + ")" : ""),
+          "AUTORIZA CONTACTO: " + (p.consentimiento_contacto ? "SÍ" : "NO"),
+          "FECHA DE REGISTRO: " + new Date(p.fecha).toLocaleString("es-US", { timeZone: "America/New_York", dateStyle: "long", timeStyle: "short" }) + " (hora del Este)",
+          ...UTM.map((k) => k + ": " + (p[k] || "-")),
+          "Página anterior: " + (p.referido || "-"),
+          "Texto de autorización mostrado (versión " + p.consentimiento_version + "): " + p.consentimiento_texto,
+          "Solicitud: " + p.id_solicitud + " | " + p.fecha
         ].join("\n")
       };
       const q = new URLSearchParams(campana).toString();
@@ -103,7 +118,7 @@
         opciones: {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            fields: Object.entries(C.HUBSPOT_CAMPOS || {}).map(([k, name]) => ({ objectTypeId: "0-1", name, value: String(datos[k] ?? "") })),
+            fields: Object.entries(C.HUBSPOT_CAMPOS || {}).map(([k, name]) => ({ objectTypeId: "0-1", name, value: String(datos[k] ?? "") })).filter((f) => f.value),
             context: { pageUri: p.pagina + (q ? "?" + q : ""), pageName: document.title }
           })
         }

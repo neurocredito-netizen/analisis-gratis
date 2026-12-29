@@ -13,25 +13,28 @@ window.CONFIG = {
   //    ""         = modo de prueba: NO guarda prospectos y la página lo avisa
   //    "webhook"  = envía cada prospecto a WEBHOOK_URL (Zapier, Make, un CRM...)
   //    "hubspot"  = envía cada prospecto a un formulario de HubSpot
-  DESTINO: "",
+  DESTINO: "hubspot",
 
   //    Si DESTINO es "webhook", pega aquí la dirección (empieza por https://)
   WEBHOOK_URL: "",
 
   //    Si DESTINO es "hubspot", completa estos dos datos del formulario
-  HUBSPOT_PORTAL_ID: "",
-  HUBSPOT_FORM_ID: "",
+  HUBSPOT_PORTAL_ID: "246579275",
+  HUBSPOT_FORM_ID: "e2276f55-1cf7-4ad4-9d97-93df70a78318",
   //    dato de la página : nombre interno del campo en HubSpot.
-  //    El formulario de HubSpot debe tener estos campos. "resumen" reúne
-  //    objetivo, horario, consentimiento y campaña en un solo texto.
+  //    El formulario de HubSpot debe tener todos estos campos.
   HUBSPOT_CAMPOS: {
     nombre: "firstname",
     telefono: "phone",
     correo: "email",
     ciudad: "city",
     estado: "state",
-    resumen: "message"
+    estado_inicial: "hs_lead_status",
+    canal: "lead_source_channel",
+    resumen: "message" // objetivo, horario, consentimiento, fecha y campaña
   },
+  //    Estado con el que entra cada prospecto (valor interno de HubSpot)
+  HUBSPOT_ESTADO_INICIAL: "NEW",
 
   // 3) CONTACTO que se muestra en Privacidad y Términos (correo o teléfono)
   CONTACTO: ""
